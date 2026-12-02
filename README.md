@@ -1,26 +1,21 @@
 # 🚀 Startup Bana
 
-Startup ideas, funding journey, pitch notes, founder profile aur step-by-step roadmap ke saath apna startup shuru karne ka ek simple single-page web app.
+**Startup Bana** ek beginner-friendly web application hai jo aspiring Indian founders ko startup ideas explore karne, save karne aur launch roadmap track karne mein madad karta hai.
 
 ## ✨ Features
-- **Sign In / Sign Up & Guest Mode** — Login, Sign Up, Demo Account fill, ya Guest mode ke saath turant shuru karein; session aur data `localStorage` mein save hota hai.
-- **Dashboard** — Saved ideas count, funding readiness %, quick checklist, aur editable Estimated Startup Cost & Monthly Revenue Goal.
-- **Startup Ideas** — Search bar, category filters (`All`, `EdTech`, `Fashion`, `Marketing`, `Community`, `Cleantech`, `FoodTech`), **Apna Idea Add Karo** modal, Save Idea, aur Details modal.
-- **Funding Zone** — Bootstrapping se Venture Capital tak ki journey aur eligibility checklist se live Funding Readiness %.
-- **Roadmap** — Step-by-step startup launch checklist with completion tracking.
-- **Pitch & Notes** — Startup name, one-line tagline, problem, solution aur extra notes save karne ka page.
-- **Founder Profile** — Apna naam, role, startup name, city, skills aur bio edit karein (header avatar aur naam automatically update hote hain).
+- **Authentication & Guest Mode:** Email Login/Sign Up, Demo Account autofill, aur instant Guest mode (`localStorage` based).
+- **Founder Dashboard:** Saved startup ideas, Funding Readiness percentage, Estimated Startup Cost, aur Monthly Revenue Goal ka live overview.
+- **Curated Startup Ideas:** EdTech, Fashion, Marketing, Community, Cleantech, aur FoodTech categories mein search aur filter ke saath ready-made ideas.
+- **Interactive Roadmap:** Step-by-step launch checklist jo automatically aapki Funding Readiness update karti hai.
 
-> ⚠️ **Note:** Funding Zone sirf educational guidance deta hai. Funding guaranteed nahi hai.
+## 🛠️ Tech Stack
+- **HTML5** – Semantic structure aur hash-based SPA views
+- **CSS3** – Responsive grid layout, modern gradients, aur clean card UI
+- **Vanilla JavaScript (ES6)** – State management aur `localStorage` persistence
 
-## 📁 Project Structure
-- `index.html` — Auth screen, app layout, navigation drawer, modals aur views ka structure
-- `style.css` — Responsive styling, cards, timelines aur theme variables
-- `script.js` — Hash routing, auth logic, state management aur `localStorage` persistence
-- `README.md` — Project documentation
-
-## 💻 Run Locally
-Koi build step ya backend setup zaroori nahi hai. `index.html` ko directly browser mein kholein, ya local server chalayein:
-
-```bash
-python3 -m http.server 8000
+## 🚀 GitHub Pages par Live Kaise Karein
+1. GitHub par ek nayi repository banayein (e.g., `startup-bana`).
+2. `index.html`, `style.css`, `script.js`, aur `README.md` upload karein.
+3. Repository ke **Settings > Pages** mein jayein.
+4. **Branch** ko `main` (aur folder `/root`) select karke **Save** par click karein.
+5. Kuch seconds mein aapki site `https://<username>.github.io/startup-bana/` par live ho jayegi.
