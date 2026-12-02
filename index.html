@@ -5,11 +5,382 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Startup Bana - Apna Startup Shuru Karo</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --primary-purple: #5b21b6;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0b1120 0%, #3b0764 55%, #5b21b6 100%);
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 32px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .logo-icon { font-size: 40px; margin-bottom: 8px; }
+    .auth-card h1 { font-size: 24px; font-weight: 800; color: #0f172a; }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 6px; margin-bottom: 22px; }
+
+    .auth-tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--primary-purple); }
+
+    .password-box { position: relative; }
+    .toggle-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+    .auth-links a { color: var(--primary-purple); text-decoration: none; font-weight: 600; }
+
+    .btn-orange {
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-orange:hover { background: var(--accent-orange-hover); }
+    .full-width { width: 100%; }
+
+    .divider { margin: 16px 0; font-size: 12px; color: #94a3b8; }
+
+    .btn-guest {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-guest:hover { background: #f1f5f9; }
+    .safe-note { font-size: 11px; color: #94a3b8; margin-top: 16px; }
+
+    .navbar {
+      background: #ffffff;
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-left { display: flex; align-items: center; gap: 14px; }
+    .menu-btn { background: none; border: none; font-size: 20px; cursor: pointer; }
+    .brand { font-weight: 800; font-size: 18px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+
+    .notif-icon { position: relative; font-size: 18px; cursor: pointer; }
+    .notif-icon .dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 7px;
+      height: 7px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+    }
+
+    .user-profile { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user-info { display: flex; flex-direction: column; font-size: 13px; }
+    .user-info small { color: var(--text-muted); font-size: 11px; }
+    .logout-btn { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--text-muted); }
+
+    .sidebar {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 220px;
+      height: calc(100vh - 64px);
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 40;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .sidebar a:hover { background: #f1f5f9; color: var(--primary-purple); }
+
+    .container { max-width: 1140px; margin: 32px auto; padding: 0 20px; }
+
+    .hero-banner {
+      background: linear-gradient(110deg, #0f172a 0%, #3b0764 55%, #6d28d9 100%);
+      color: white;
+      padding: 36px 40px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero-banner h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .hero-banner p { color: #cbd5e1; font-size: 14px; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .stat-card { background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: var(--card-shadow); }
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    .stat-icon.pink { background: #fce7f3; }
+    .stat-icon.orange { background: #ffedd5; }
+    .stat-icon.blue { background: #e0f2fe; }
+    .stat-icon.green { background: #dcfce7; }
+    .stat-card h3 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+    .stat-card p { font-size: 13px; color: var(--text-muted); }
+
+    .page-header h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .page-header p { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 26px; }
+    .search-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+    .search-box input { border: none; outline: none; font-size: 14px; width: 100%; }
+
+    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .pill.active { background: #6d28d9; color: #ffffff; border-color: #6d28d9; }
+
+    .ideas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .idea-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .idea-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .idea-emoji { font-size: 32px; }
+    .idea-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .badges { display: flex; gap: 8px; margin-bottom: 14px; }
+    .badge-cat { background: #ede9fe; color: #6d28d9; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .badge-diff { background: #ffedd5; color: #ea580c; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .idea-desc { font-size: 13.5px; color: #475569; line-height: 1.5; margin-bottom: 16px; }
+    .idea-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 16px;
+    }
+    .idea-actions { display: flex; gap: 10px; }
+    .btn-outline {
+      flex: 1;
+      background: #ffffff;
+      border: 1.5px solid #6d28d9;
+      color: #6d28d9;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-save {
+      flex: 1;
+      background: var(--accent-orange);
+      border: none;
+      color: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-save.saved { background: #16a34a; }
+
+    .roadmap-list { display: flex; flex-direction: column; gap: 14px; }
+    .roadmap-item {
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .roadmap-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: #6d28d9; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-content {
+      background: #ffffff;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- AUTH SCREEN -->
   <section id="auth-screen" class="auth-wrapper">
     <div class="auth-card">
       <div class="logo-icon">🚀</div>
@@ -17,8 +388,8 @@
       <p class="subtitle">Apna startup shuru karne ka safar yahin se.</p>
 
       <div class="auth-tabs">
-        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
-        <button id="tab-signup" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button type="button" id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+        <button type="button" id="tab-signup" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
       </div>
 
       <form id="auth-form" onsubmit="handleAuth(event)">
@@ -37,10 +408,397 @@
 
         <div class="auth-links">
           <a href="#" onclick="fillDemoAccount(event)">Demo Account Fill Karo</a>
-          <a href="#" onclick="alert('Demo mode mein aap Guest login ya Demo Account use kar sakte hain!')">Password bhool gaye?</a>
+          <a href="#" onclick="event.preventDefault(); alert('Demo mode mein aap Sign Up, Demo Account, ya Guest login use kar sakte hain!')">Password bhool gaye?</a>
         </div>
 
         <button type="submit" id="auth-submit-btn" class="btn-orange full-width">Login Karo</button>
       </form>
 
-      <div
+      <div class="divider"><span>ya</span></div>
+
+      <button type="button" class="btn-guest" onclick="loginAsGuest()">Guest ki tarah try karo</button>
+      <p class="safe-note">Data aapke browser (localStorage) mein safely save hota hai.</p>
+    </div>
+  </section>
+
+  <div id="app-shell" class="hidden">
+    <header class="navbar">
+      <div class="nav-left">
+        <button type="button" class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="brand" onclick="navigateTo('dashboard')">🚀 <span>Startup Bana</span></div>
+      </div>
+
+      <div class="nav-right">
+        <div class="notif-icon" title="Notifications">🔔<span class="dot"></span></div>
+        <div class="user-profile">
+          <div class="avatar" id="user-avatar">F</div>
+          <div class="user-info">
+            <strong id="user-name">Founder</strong>
+            <small>Free Plan</small>
+          </div>
+          <button type="button" class="logout-btn" onclick="logout()" title="Logout">⋮</button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar hidden">
+      <a href="#/dashboard" onclick="event.preventDefault(); navigateTo('dashboard'); toggleSidebar();">📊 Dashboard</a>
+      <a href="#/ideas" onclick="event.preventDefault(); navigateTo('ideas'); toggleSidebar();">💡 Startup Ideas</a>
+      <a href="#/roadmap" onclick="event.preventDefault(); navigateTo('roadmap'); toggleSidebar();">🗺️ Roadmap Banao</a>
+      <a href="#" onclick="event.preventDefault(); logout();">🚪 Logout</a>
+    </nav>
+
+    <main id="view-dashboard" class="container">
+      <div class="hero-banner">
+        <h2>Welcome Back, <span id="hero-user-name">Founder</span>! 🚀</h2>
+        <p>Chalo, aaj apne startup ko ek step aage le jaate hain.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-orange" onclick="navigateTo('ideas')">💡 Naye Ideas Dekho</button>
+          <button type="button" class="btn-dark" onclick="navigateTo('roadmap')">Roadmap Banao</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon pink">🏷️</div>
+          <h3 id="stat-saved">0</h3>
+          <p>Saved Startup Ideas</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">🛡️</div>
+          <h3 id="stat-readiness">0%</h3>
+          <p>Funding Readiness</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">₹</div>
+          <h3 id="stat-cost">₹1.2L</h3>
+          <p>Estimated Startup Cost</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🎯</div>
+          <h3 id="stat-revenue">₹50K</h3>
+          <p>Monthly Revenue Goal</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-ideas" class="container hidden">
+      <div class="page-header">
+        <h2>💡 Startup Ideas</h2>
+        <p>Ready-made ideas se inspiration lo aur apna startup shuru karo.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="search-input" placeholder="Idea search karo... (e.g. AI)" oninput="renderIdeas()" />
+        </div>
+        <div class="category-pills" id="category-pills">
+          <button type="button" class="pill active" onclick="setCategory('All', this)">All</button>
+          <button type="button" class="pill" onclick="setCategory('EdTech', this)">EdTech</button>
+          <button type="button" class="pill" onclick="setCategory('Fashion', this)">Fashion</button>
+          <button type="button" class="pill" onclick="setCategory('Marketing', this)">Marketing</button>
+          <button type="button" class="pill" onclick="setCategory('Community', this)">Community</button>
+          <button type="button" class="pill" onclick="setCategory('Cleantech', this)">Cleantech</button>
+          <button type="button" class="pill" onclick="setCategory('FoodTech', this)">FoodTech</button>
+        </div>
+      </div>
+
+      <div id="ideas-grid" class="ideas-grid"></div>
+    </main>
+
+    <main id="view-roadmap" class="container hidden">
+      <div class="page-header">
+        <h2>🗺️ Startup Launch Roadmap</h2>
+        <p>Apne startup ko 0 se launch tak le jaane ke steps track karo.</p>
+      </div>
+      <div class="roadmap-list" id="roadmap-list"></div>
+    </main>
+  </div>
+
+  <div id="idea-modal" class="modal hidden">
+    <div class="modal-content">
+      <button type="button" class="close-modal" onclick="closeModal()">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const startupIdeas = [
+      {
+        id: 1, emoji: "🤖", title: "AI Study Assistant", category: "EdTech", difficulty: "Medium",
+        description: "Students ko personalised study plans aur doubt-solving nahi mil paate.",
+        audience: "School & college students (Class 8–12, UG)", revenueModel: "Freemium + Premium Subscription",
+        estimatedCost: "₹1.5L", roadmapHint: "Build a WhatsApp/Web MVP using OpenAI API and test with 50 local coaching students."
+      },
+      {
+        id: 2, emoji: "👕", title: "Sustainable Fashion Brand", category: "Fashion", difficulty: "Medium",
+        description: "Fast fashion se environment ko bahut nuksaan ho raha hai.",
+        audience: "Eco-conscious youth (18–35 years)", revenueModel: "Direct-to-Consumer (D2C)",
+        estimatedCost: "₹2.5L", roadmapHint: "Source organic cotton fabrics from Tiruppur/Jaipur and launch a 5-SKU Instagram store."
+      },
+      {
+        id: 3, emoji: "📣", title: "Local Business Marketing Studio", category: "Marketing", difficulty: "Easy",
+        description: "Chhote dukandaar ke paas social media aur ads ke liye time aur skill nahi hai.",
+        audience: "Local shops, cafes, clinics", revenueModel: "Monthly retainer packages",
+        estimatedCost: "₹30K", roadmapHint: "Offer a free 7-day Instagram Reels trial to 5 cafes in your city to build case studies."
+      },
+      {
+        id: 4, emoji: "🤝", title: "Tier-2 Founder Community", category: "Community", difficulty: "Easy",
+        description: "Chhote shehron ke founders ko mentorship aur co-founders nahi milte.",
+        audience: "Early-stage founders in Tier-2/3 cities", revenueModel: "Paid membership & local pitch events",
+        estimatedCost: "₹20K", roadmapHint: "Start a curated city group and host weekend coffee meetups."
+      },
+      {
+        id: 5, emoji: "♻️", title: "Smart E-Waste Pickup App", category: "Cleantech", difficulty: "Hard",
+        description: "Purane phones aur laptops ghar mein pade rehte hain, safe recycling nahi hoti.",
+        audience: "Urban households & IT offices", revenueModel: "Refurbishing margin + B2B recycling tie-ups",
+        estimatedCost: "₹3.0L", roadmapHint: "Partner with certified local e-waste recyclers and launch doorstep pickup scheduling."
+      },
+      {
+        id: 6, emoji: "🥗", title: "Healthy Ghar-Ka-Khana Tiffin", category: "FoodTech", difficulty: "Easy",
+        description: "Working professionals aur students ko roz healthy aur hygienic khana nahi milta.",
+        audience: "PG students & corporate employees", revenueModel: "Weekly & Monthly meal subscriptions",
+        estimatedCost: "₹80K", roadmapHint: "Start from a home kitchen with FSSAI registration and deliver to 2 nearby hostels."
+      }
+    ];
+
+    const roadmapSteps = [
+      "Problem aur Target Audience validate karo (10 customer interviews)",
+      "Ek simple Landing Page ya MVP (Minimum Viable Product) banao",
+      "Pehle 10 paying customers acquire karo",
+      "Basic financials, pricing aur monthly revenue goal set karo",
+      "Pitch deck taiyaar karo aur angel investors / incubators ko apply karo"
+    ];
+
+    let authMode = "login";
+    let selectedCategory = "All";
+    let savedIds = JSON.parse(localStorage.getItem("sb_saved_ideas") || "[]");
+    let completedSteps = JSON.parse(localStorage.getItem("sb_roadmap_steps") || "[]");
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("sb_users") || "[]");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem("sb_users", JSON.stringify(users));
+    }
+
+    function formatNameFromEmail(email) {
+      const rawName = email.split("@")[0] || "Founder";
+      return rawName.charAt(0).toUpperCase() + rawName.slice(1);
+    }
+
+    function switchAuthTab(tab) {
+      authMode = tab;
+      document.getElementById("tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("tab-signup").classList.toggle("active", tab === "signup");
+      document.getElementById("auth-submit-btn").textContent = tab === "login" ? "Login Karo" : "Account Banao";
+    }
+
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+
+    function fillDemoAccount(e) {
+      e.preventDefault();
+      switchAuthTab("login");
+      document.getElementById("email").value = "founder@startupbana.in";
+      document.getElementById("password").value = "123456";
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+
+      if (!email || password.length < 6) {
+        alert("Kripya valid email aur kam se kam 6 characters ka password daalein.");
+        return;
+      }
+
+      const users = getUsers();
+      const existingUser = users.find((u) => u.email === email);
+
+      if (authMode === "signup") {
+        if (existingUser) {
+          alert("Ye email pehle se registered hai. Kripya Login tab use karein.");
+          switchAuthTab("login");
+          return;
+        }
+        const newUser = { name: formatNameFromEmail(email), email, password };
+        users.push(newUser);
+        saveUsers(users);
+        localStorage.setItem("sb_user", JSON.stringify({ name: newUser.name, email: newUser.email }));
+        alert(`Account ban gaya! Welcome, ${newUser.name}.`);
+        showApp({ name: newUser.name, email: newUser.email });
+        navigateTo("dashboard");
+      } else {
+        if (existingUser && existingUser.password !== password) {
+          alert("Galat password!");
+          return;
+        }
+        const activeUser = { name: existingUser ? existingUser.name : formatNameFromEmail(email), email };
+        localStorage.setItem("sb_user", JSON.stringify(activeUser));
+        showApp(activeUser);
+        navigateTo("dashboard");
+      }
+    }
+
+    function loginAsGuest() {
+      const guestUser = { name: "Founder", email: "guest@startupbana.in" };
+      localStorage.setItem("sb_user", JSON.stringify(guestUser));
+      showApp(guestUser);
+      navigateTo("dashboard");
+    }
+
+    function logout() {
+      localStorage.removeItem("sb_user");
+      location.hash = "";
+      location.reload();
+    }
+
+    function showApp(user) {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("user-name").textContent = user.name;
+      document.getElementById("hero-user-name").textContent = user.name;
+      document.getElementById("user-avatar").textContent = user.name.charAt(0).toUpperCase();
+      updateDashboardStats();
+      renderIdeas();
+      renderRoadmap();
+      handleHashRoute();
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("hidden");
+    }
+
+    function navigateTo(view) {
+      location.hash = `#/${view}`;
+      handleHashRoute();
+    }
+
+    function handleHashRoute() {
+      if (!localStorage.getItem("sb_user")) return;
+      const rawHash = location.hash.replace(/^#\/?/, "");
+      const activeView = ["dashboard", "ideas", "roadmap"].includes(rawHash) ? rawHash : "dashboard";
+      ["dashboard", "ideas", "roadmap"].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== activeView);
+      });
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderIdeas();
+    }
+
+    function renderIdeas() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      const filtered = startupIdeas.filter((idea) => {
+        const matchesCat = selectedCategory === "All" || idea.category === selectedCategory;
+        const matchesSearch =
+          idea.title.toLowerCase().includes(query) ||
+          idea.description.toLowerCase().includes(query) ||
+          idea.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById("ideas-grid").innerHTML = filtered
+        .map((idea) => {
+          const isSaved = savedIds.includes(idea.id);
+          return `
+            <div class="idea-card">
+              <div>
+                <div class="idea-top"><span class="idea-emoji">${idea.emoji}</span><span>🏷️</span></div>
+                <h3>${idea.title}</h3>
+                <div class="badges">
+                  <span class="badge-cat">${idea.category}</span>
+                  <span class="badge-diff">${idea.difficulty}</span>
+                </div>
+                <p class="idea-desc">${idea.description}</p>
+                <div class="idea-meta">
+                  <span>👥 ${idea.audience}</span>
+                  <span>₹ ${idea.revenueModel}</span>
+                </div>
+              </div>
+              <div class="idea-actions">
+                <button type="button" class="btn-outline" onclick="openIdeaModal(${idea.id})">Details Dekho</button>
+                <button type="button" class="btn-save ${isSaved ? "saved" : ""}" onclick="toggleSaveIdea(${idea.id})">
+                  ${isSaved ? "Saved ✓" : "Save Idea"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleSaveIdea(id) {
+      savedIds = savedIds.includes(id) ? savedIds.filter((x) => x !== id) : [...savedIds, id];
+      localStorage.setItem("sb_saved_ideas", JSON.stringify(savedIds));
+      renderIdeas();
+      updateDashboardStats();
+    }
+
+    function openIdeaModal(id) {
+      const idea = startupIdeas.find((i) => i.id === id);
+      if (!idea) return;
+      document.getElementById("modal-body").innerHTML = `
+        <div style="font-size: 36px; margin-bottom: 10px;">${idea.emoji}</div>
+        <h2 style="margin-bottom: 8px;">${idea.title}</h2>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">${idea.description}</p>
+        <p style="font-size: 13px; margin-bottom: 8px;"><strong>Target Audience:</strong> ${idea.audience}</p>
+        <p style="font-size: 13px; margin-bottom: 8px;"><strong>Revenue Model:</strong> ${idea.revenueModel}</p>
+        <p style="font-size: 13px; margin-bottom: 14px;"><strong>Estimated Cost:</strong> ${idea.estimatedCost}</p>
+        <div style="background: #f1f5f9; padding: 12px; border-radius: 10px; font-size: 13px;">
+          <strong>🚀 First Step:</strong> ${idea.roadmapHint}
+        </div>
+      `;
+      document.getElementById("idea-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("idea-modal").classList.add("hidden");
+    }
+
+    function renderRoadmap() {
+      document.getElementById("roadmap-list").innerHTML = roadmapSteps
+        .map((step, idx) => {
+          const checked = completedSteps.includes(idx);
+          return `
+            <label class="roadmap-item">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleStep(${idx})" />
+              <span style="${checked ? "text-decoration: line-through; color: #94a3b8;" : ""}">
+                <strong>Step ${idx + 1}:</strong> ${step}
+              </span>
+            </label>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleStep(idx) {
+      completedSteps = completedSteps.includes(idx)
+        ? completedSteps.filter((x) => x !== idx)
+        : [...completedSteps, idx];
+      localStorage.setItem("sb_roadmap_steps", JSON.stringify(completedSteps));
+      renderRoadmap();
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById("stat-saved").textContent = savedIds.length;
+      document.getElementById("stat-readiness").textContent = `${Math.round((completedSteps.length / roadmapSteps.length) * 100)}%`;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUser = JSON.parse(localStorage.getItem("sb_user") || "null");
+      if (savedUser) showApp(savedUser);
+    });
+  </script>
+</body>
+</html>
