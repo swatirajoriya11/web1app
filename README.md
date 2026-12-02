@@ -1,38 +1,35 @@
-# 🚀 Startup Bana
+# 🚀 Startup Bana (v3.0)
 
-Startup ideas, funding journey aur roadmap ke saath apna startup shuru karne ka ek simple web app.
+**Startup Bana** ek modern, interactive aur Hindi-English (Hinglish) founder toolkit web application hai jo naye entrepreneurs ko idea discovery se lekar pitch deck aur funding readiness tak step-by-step guide karta hai.
 
-## Features
-- **Dashboard** — saved ideas, funding readiness, estimated cost aur revenue goal
-- **Startup Ideas** — search aur category filters (EdTech, Fashion, Marketing, Community, Cleantech, FoodTech), Save Idea aur Details modal
-- **Funding Zone** — Bootstrapping se Venture Capital tak ki journey, eligibility checklist se readiness %
-- **Roadmap** — step-by-step checklist
-- Progress browser ke `localStorage` mein save hota hai
+🔗 **Live Demo:** [https://github.io](https://github.io)
 
-> Funding Zone sirf educational guidance deta hai. Funding guaranteed nahi hai.
+---
 
-## Run locally
-Koi build step nahi hai. `index.html` ko browser mein kholo, ya:
+## ✨ Features
 
-```bash
-python3 -m http.server 8000
-```
+- **🔐 Authentication (Login / Sign Up / Guest Mode)**
+  - Multiple founder accounts support (`localStorage` based)
+  - Startup stage selection (*Idea Stage*, *MVP / Prototype*, *Early Revenue*)
+  - One-click Demo Account fill aur Guest Mode access
+- **🏠 Interactive Dashboard**
+  - Saved ideas count, live Funding Readiness %, Estimated Startup Cost aur Monthly Revenue Goal
+  - Dashboard se hi financial goals edit karne ka option aur Quick Founder Tools shortcuts
+- **💡 24+ Startup Ideas & Custom Idea Builder**
+  - Categories: *EdTech, FinTech, AI & SaaS, FoodTech, HealthTech, AgriTech, Fashion, Marketing, Cleantech, Travel, PetCare, EV Mobility, Services, Community*
+  - Real-time search bar, Difficulty filter (*Easy, Medium, Hard*), aur Saved-only filter
+  - **"+ Apna Idea Add Karo"**: Users apne khud ke startup ideas add aur save kar sakte hain
+  - **"Details Dekho" Modal**: Step-by-step execution plan aur direct Business Plan mein import karne ka button
+- **🗺️ Startup Roadmap**
+  - Phase-wise launch checklist aur custom milestones add/delete karne ki suvidha
+- **🧮 Startup Budget & Runway Calculator**
+  - One-time setup cost, monthly burn rate, 6-month total budget aur runway calculation
+- **📝 One-Page Business Plan & 🎤 60-Second Pitch Deck Builder**
+  - Structured business model template aur one-click copyable investor elevator pitch generator
+- **💰 Funding Zone & 🏛️ Govt Schemes**
+  - Bootstrapping se Venture Capital tak ki journey aur interactive eligibility checklist
+  - SISFS, MUDRA, CGTMSE aur Stand-Up India schemes ke official links
+- **🌓 Dark & Light Mode**: Poori app mein smooth theme switcher
 
-phir http://localhost:8000 kholo.
+---
 
-## GitHub Pages par deploy
-1. GitHub par naya repository banao (jaise `startup-bana`).
-2. Saari files upload karo ya push karo:
-   ```bash
-   git init
-   git add .
-   git commit -m "Startup Bana first version"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/startup-bana.git
-   git push -u origin main
-   ```
-3. Repo ke **Settings → Pages** mein Source: `main` branch, `/ (root)` chuno.
-4. Kuch minute baad site `https://<your-username>.github.io/startup-bana/` par live hogi.
-
-## Tech
-Plain HTML, CSS aur JavaScript. Font: Poppins (Google Fonts).
