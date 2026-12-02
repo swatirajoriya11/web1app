@@ -81,53 +81,107 @@ const roadmapSteps = [
   "Pitch deck taiyaar karo aur angel investors / incubators ko apply karo"
 ];
 
+let authMode = "login"; // 'login' ya 'signup'
 let selectedCategory = "All";
-let savedIds = JSON.parse(localStorage.getItem("sb_saved_ideas")) || [];
-let completedSteps = JSON.parse(localStorage.getItem("sb_roadmap_steps")) || [];
+let savedIds = JSON.parse(localStorage.getItem("sb_saved_ideas") || "[]");
+let completedSteps = JSON.parse(localStorage.getItem("sb_roadmap_steps") || "[]");
 
-// Initialize App State on Load
-window.addEventListener("DOMContentLoaded", () => {
-  const user = JSON.parse(localStorage.getItem("sb_user"));
-  if (user) {
-    showApp(user);
-  }
-  handleHashRoute();
-});
+function getUsers() {
+  return JSON.parse(localStorage.getItem("sb_users") || "[]");
+}
 
-window.addEventListener("hashchange", handleHashRoute);
+function saveUsers(users) {
+  localStorage.setItem("sb_users", JSON.stringify(users));
+}
+
+function formatNameFromEmail(email) {
+  const rawName = email.split("@")[0] || "Founder";
+  return rawName.charAt(0).toUpperCase() + rawName.slice(1);
+}
 
 function switchAuthTab(tab) {
-  document.getElementById("tab-login").classList.toggle("active", tab === "login");
-  document.getElementById("tab-signup").classList.toggle("active", tab === "signup");
-  document.getElementById("auth-submit-btn").textContent = tab === "login" ? "Login Karo" : "Account Banao";
+  authMode = tab;
+  const loginTab = document.getElementById("tab-login");
+  const signupTab = document.getElementById("tab-signup");
+  const submitBtn = document.getElementById("auth-submit-btn");
+
+  if (loginTab) loginTab.classList.toggle("active", tab === "login");
+  if (signupTab) signupTab.classList.toggle("active", tab === "signup");
+  if (submitBtn) {
+    submitBtn.textContent = tab === "login" ? "Login Karo" : "Account Banao";
+  }
 }
 
 function togglePassword() {
   const pwd = document.getElementById("password");
+  if (!pwd) return;
   pwd.type = pwd.type === "password" ? "text" : "password";
 }
 
 function fillDemoAccount(e) {
-  e.preventDefault();
-  document.getElementById("email").value = "founder@startupbana.in";
-  document.getElementById("password").value = "123456";
+  if (e) e.preventDefault();
+  switchAuthTab("login");
+  const emailInput = document.getElementById("email");
+  const pwdInput = document.getElementById("password");
+  if (emailInput) emailInput.value = "founder@startupbana.in";
+  if (pwdInput) pwdInput.value = "123456";
 }
 
 function handleAuth(e) {
-  e.preventDefault();
-  const email = document.getElementById("email").value;
-  const name = email.split("@")[0];
-  const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
-  const user = { name: formattedName, email };
-  localStorage.setItem("sb_user", JSON.stringify(user));
-  showApp(user);
-  navigateTo("dashboard");
+  if (e) e.preventDefault();
+
+  const emailEl = document.getElementById("email");
+  const pwdEl = document.getElementById("password");
+  const email = (emailEl?.value || "").trim().toLowerCase();
+  const password = pwdEl?.value || "";
+
+  if (!email || password.length < 6) {
+    alert("Kripya valid email aur kam se kam 6 characters ka password daalein.");
+    return;
+  }
+
+  const users = getUsers();
+  const existingUser = users.find((u) => u.email === email);
+
+  if (authMode === "signup") {
+    if (existingUser) {
+      alert("Ye email pehle se registered hai. Kripya Login tab use karein.");
+      switchAuthTab("login");
+      return;
+    }
+
+    const newUser = {
+      name: formatNameFromEmail(email),
+      email,
+      password
+    };
+    users.push(newUser);
+    saveUsers(users);
+    localStorage.setItem("sb_user", JSON.stringify({ name: newUser.name, email: newUser.email }));
+    alert(`Account ban gaya! Welcome, ${newUser.name}.`);
+    showApp({ name: newUser.name, email: newUser.email });
+    navigateTo("dashboard");
+  } else {
+    // Login mode: agar user registered list mein hai to password check karein, warna demo/first-time login allow karein
+    if (existingUser && existingUser.password !== password) {
+      alert("Galat password! Dobara koshish karein.");
+      return;
+    }
+
+    const activeUser = {
+      name: existingUser ? existingUser.name : formatNameFromEmail(email),
+      email
+    };
+    localStorage.setItem("sb_user", JSON.stringify(activeUser));
+    showApp(activeUser);
+    navigateTo("dashboard");
+  }
 }
 
 function loginAsGuest() {
-  const user = { name: "Founder", email: "guest@startupbana.in" };
-  localStorage.setItem("sb_user", JSON.stringify(user));
-  showApp(user);
+  const guestUser = { name: "Founder", email: "guest@startupbana.in" };
+  localStorage.setItem("sb_user", JSON.stringify(guestUser));
+  showApp(guestUser);
   navigateTo("dashboard");
 }
 
@@ -138,45 +192,58 @@ function logout() {
 }
 
 function showApp(user) {
-  document.getElementById("auth-screen").classList.add("hidden");
-  document.getElementById("app-shell").classList.remove("hidden");
-  document.getElementById("user-name").textContent = user.name;
-  document.getElementById("hero-user-name").textContent = user.name;
-  document.getElementById("user-avatar").textContent = user.name.charAt(0).toUpperCase();
+  document.getElementById("auth-screen")?.classList.add("hidden");
+  document.getElementById("app-shell")?.classList.remove("hidden");
+
+  const nameEl = document.getElementById("user-name");
+  const heroNameEl = document.getElementById("hero-user-name");
+  const avatarEl = document.getElementById("user-avatar");
+
+  if (nameEl) nameEl.textContent = user.name;
+  if (heroNameEl) heroNameEl.textContent = user.name;
+  if (avatarEl) avatarEl.textContent = user.name.charAt(0).toUpperCase();
+
   updateDashboardStats();
   renderIdeas();
   renderRoadmap();
+  handleHashRoute();
 }
 
 function toggleSidebar() {
-  document.getElementById("sidebar").classList.toggle("hidden");
+  document.getElementById("sidebar")?.classList.toggle("hidden");
 }
 
 function navigateTo(view) {
   location.hash = `#/${view}`;
+  handleHashRoute();
 }
 
 function handleHashRoute() {
   const user = localStorage.getItem("sb_user");
   if (!user) return;
 
-  const hash = location.hash.replace("#/", "") || "dashboard";
+  const rawHash = location.hash.replace(/^#\/?/, "");
+  const activeView = ["dashboard", "ideas", "roadmap"].includes(rawHash) ? rawHash : "dashboard";
+
   ["dashboard", "ideas", "roadmap"].forEach((v) => {
     const el = document.getElementById(`view-${v}`);
-    if (el) el.classList.toggle("hidden", v !== hash);
+    if (el) el.classList.toggle("hidden", v !== activeView);
   });
 }
 
 function setCategory(cat, btn) {
   selectedCategory = cat;
   document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-  btn.classList.add("active");
+  if (btn) btn.classList.add("active");
   renderIdeas();
 }
 
 function renderIdeas() {
-  const query = document.getElementById("search-input").value.toLowerCase();
+  const searchEl = document.getElementById("search-input");
   const grid = document.getElementById("ideas-grid");
+  if (!grid) return;
+
+  const query = (searchEl?.value || "").toLowerCase();
 
   const filtered = startupIdeas.filter((idea) => {
     const matchesCat = selectedCategory === "All" || idea.category === selectedCategory;
@@ -233,9 +300,11 @@ function toggleSaveIdea(id) {
 
 function openIdeaModal(id) {
   const idea = startupIdeas.find((i) => i.id === id);
-  if (!idea) return;
+  const modal = document.getElementById("idea-modal");
+  const body = document.getElementById("modal-body");
+  if (!idea || !modal || !body) return;
 
-  document.getElementById("modal-body").innerHTML = `
+  body.innerHTML = `
     <div style="font-size: 36px; margin-bottom: 10px;">${idea.emoji}</div>
     <h2 style="margin-bottom: 8px;">${idea.title}</h2>
     <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">${idea.description}</p>
@@ -246,15 +315,17 @@ function openIdeaModal(id) {
       <strong>🚀 First Step:</strong> ${idea.roadmapHint}
     </div>
   `;
-  document.getElementById("idea-modal").classList.remove("hidden");
+  modal.classList.remove("hidden");
 }
 
 function closeModal() {
-  document.getElementById("idea-modal").classList.add("hidden");
+  document.getElementById("idea-modal")?.classList.add("hidden");
 }
 
 function renderRoadmap() {
   const list = document.getElementById("roadmap-list");
+  if (!list) return;
+
   list.innerHTML = roadmapSteps
     .map((step, idx) => {
       const checked = completedSteps.includes(idx);
@@ -282,7 +353,20 @@ function toggleStep(idx) {
 }
 
 function updateDashboardStats() {
-  document.getElementById("stat-saved").textContent = savedIds.length;
-  const readiness = Math.round((completedSteps.length / roadmapSteps.length) * 100);
-  document.getElementById("stat-readiness").textContent = `${readiness}%`;
+  const savedEl = document.getElementById("stat-saved");
+  const readinessEl = document.getElementById("stat-readiness");
+  if (savedEl) savedEl.textContent = savedIds.length;
+  if (readinessEl) {
+    const readiness = Math.round((completedSteps.length / roadmapSteps.length) * 100);
+    readinessEl.textContent = `${readiness}%`;
+  }
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedUser = JSON.parse(localStorage.getItem("sb_user") || "null");
+  if (savedUser) {
+    showApp(savedUser);
+  }
+});
+
+window.addEventListener("hashchange", handleHashRoute);
