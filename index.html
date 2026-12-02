@@ -1,129 +1,46 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Startup Bana — Apna Startup Shuru Karo</title>
-  <meta name="description" content="Startup ideas, funding journey, founder profile aur roadmap — apna startup shuru karo." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Bana - Apna Startup Shuru Karo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- AUTH SCREEN (Login / Sign Up) -->
-  <section id="authScreen" class="auth-wrapper hidden">
+  <!-- AUTH SCREEN -->
+  <section id="auth-screen" class="auth-wrapper">
     <div class="auth-card">
-      <div class="auth-logo">🚀</div>
-      <h1 class="auth-title">Startup Bana</h1>
-      <p class="auth-sub">Apna startup shuru karne ka safar yahin se.</p>
+      <div class="logo-icon">🚀</div>
+      <h1>Startup Bana</h1>
+      <p class="subtitle">Apna startup shuru karne ka safar yahin se.</p>
 
       <div class="auth-tabs">
-        <button type="button" id="tabLogin" class="auth-tab active">Login</button>
-        <button type="button" id="tabSignup" class="auth-tab">Sign Up</button>
+        <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tab-signup" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
       </div>
 
-      <form id="authForm" class="auth-form">
-        <div id="nameGroup" class="form-group hidden">
-          <label for="authName">Aapka Naam</label>
-          <input type="text" id="authName" placeholder="Jaise: Swati / Aarav" />
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="founder@example.com" required />
         </div>
 
         <div class="form-group">
-          <label for="authEmail">Email Address</label>
-          <input type="email" id="authEmail" placeholder="founder@example.com" required />
-        </div>
-
-        <div class="form-group">
-          <label for="authPass">Password</label>
-          <div class="pass-wrap">
-            <input type="password" id="authPass" placeholder="Kam se kam 6 characters" required minlength="6" />
-            <button type="button" id="togglePass" class="eye-btn" aria-label="Show password">👁️</button>
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input type="password" id="password" placeholder="Kam se kam 6 characters" minlength="6" required />
+            <span class="toggle-eye" onclick="togglePassword()">👁️</span>
           </div>
         </div>
 
         <div class="auth-links">
-          <button type="button" id="fillDemo" class="link-btn">Demo Account Fill Karo</button>
-          <button type="button" id="forgotPass" class="link-btn muted">Password bhool gaye?</button>
+          <a href="#" onclick="fillDemoAccount(event)">Demo Account Fill Karo</a>
+          <a href="#" onclick="alert('Demo mode mein aap Guest login ya Demo Account use kar sakte hain!')">Password bhool gaye?</a>
         </div>
 
-        <button type="submit" id="authSubmit" class="btn btn-orange full-btn">Login Karo</button>
+        <button type="submit" id="auth-submit-btn" class="btn-orange full-width">Login Karo</button>
       </form>
 
-      <div class="divider"><span>ya</span></div>
-
-      <button type="button" id="guestBtn" class="btn btn-guest full-btn">Guest ki tarah try karo</button>
-
-      <p class="auth-note">Data aapke browser (localStorage) mein safely save hota hai.</p>
-    </div>
-  </section>
-
-  <!-- MAIN APP SHELL -->
-  <div id="appShell" class="hidden">
-    <header class="topbar">
-      <div class="left">
-        <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
-        <a href="#/dashboard" class="brand">🚀 Startup Bana</a>
-      </div>
-      <div class="right">
-        <div class="dropdown-wrap">
-          <button id="notifBtn" class="icon-btn bell" aria-label="Notifications">🔔<span class="dot"></span></button>
-          <div id="notifMenu" class="dropdown hidden">
-            <div class="drop-head">Notifications</div>
-            <div class="drop-item">🎉 Startup Bana mein aapka swagat hai!</div>
-            <div class="drop-item">💡 Naye startup ideas explore karein.</div>
-            <div class="drop-item">👤 Apna Founder Profile complete karein.</div>
-          </div>
-        </div>
-
-        <a href="#/profile" class="profile" title="Founder Profile">
-          <div id="headerAvatar" class="avatar">F</div>
-          <div class="pinfo">
-            <strong id="headerName">Founder</strong>
-            <small id="headerPlan">Free Plan</small>
-          </div>
-        </a>
-
-        <div class="dropdown-wrap">
-          <button id="moreBtn" class="icon-btn" aria-label="More">⋮</button>
-          <div id="moreMenu" class="dropdown hidden">
-            <a href="#/profile" class="drop-item">👤 Founder Profile</a>
-            <a href="#/pitch" class="drop-item">📝 Pitch & Notes</a>
-            <button type="button" id="logoutBtn" class="drop-item danger">🚪 Logout Karo</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div id="overlay" class="overlay"></div>
-    <nav id="drawer" class="drawer">
-      <div class="drawer-brand">🚀 Startup Bana</div>
-      <a href="#/dashboard" data-route="dashboard">🏠 Dashboard</a>
-      <a href="#/ideas" data-route="ideas">💡 Startup Ideas</a>
-      <a href="#/roadmap" data-route="roadmap">🗺️ Roadmap</a>
-      <a href="#/funding" data-route="funding">💰 Funding Zone</a>
-      <a href="#/pitch" data-route="pitch">📝 Pitch & Notes</a>
-      <a href="#/profile" data-route="profile">👤 Founder Profile</a>
-      <div class="drawer-foot">
-        <button type="button" id="drawerLogout" class="btn btn-outline full-btn">🚪 Logout</button>
-      </div>
-    </nav>
-
-    <main id="view"></main>
-  </div>
-
-  <!-- MODAL -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <button id="modalClose" class="icon-btn close" aria-label="Close">✕</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="toast"></div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+      <div
