@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Startup Bana</title>
-  <meta name="description" content="Startup ideas, funding, budget aur business plan — apna startup shuru karo." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Startup Bana — Apna Startup Shuru Karo</title>
+  <meta name="description" content="Startup ideas, funding, budget, pitch deck aur business plan — apna startup shuru karo." />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- LOGIN / SIGN UP -->
-  <section id="auth" class="auth hidden">
+  <section id="auth" class="auth">
     <div class="auth-card">
       <div class="auth-logo">🚀</div>
       <h1>Startup Bana</h1>
@@ -25,11 +25,18 @@
       </div>
 
       <form id="authForm" novalidate>
-        <label class="field hidden" id="nameRow">Naam
-          <input id="fName" type="text" autocomplete="name" placeholder="Aapka naam" />
+        <label class="field hidden" id="nameRow">Poora Naam
+          <input id="fName" type="text" autocomplete="name" placeholder="Jaise: Swati Rajoriya" />
         </label>
-        <label class="field">Email
-          <input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        <label class="field hidden" id="stageRow">Startup Stage
+          <select id="fStage">
+            <option value="Idea Stage">💡 Sirf Idea Hai</option>
+            <option value="MVP / Prototype">🛠️ MVP / Prototype Bana Rahe Hain</option>
+            <option value="Early Revenue">📈 Customers & Revenue Shuru</option>
+          </select>
+        </label>
+        <label class="field">Email Address
+          <input id="fEmail" type="email" autocomplete="email" placeholder="founder@example.com" />
         </label>
         <label class="field">Password
           <div class="pw">
@@ -37,13 +44,17 @@
             <button type="button" id="togglePw" aria-label="Password dikhao">👁️</button>
           </div>
         </label>
+        <div class="auth-links">
+          <button type="button" id="demoFillBtn" class="link-btn">Demo Account Fill Karo</button>
+          <button type="button" id="forgotBtn" class="link-btn">Password bhool gaye?</button>
+        </div>
         <p id="authErr" class="err"></p>
-        <button class="btn btn-orange full" id="authSubmit" type="submit">Login</button>
+        <button class="btn btn-orange full" id="authSubmit" type="submit">Login Karo</button>
       </form>
 
       <div class="or"><span>ya</span></div>
       <button class="btn btn-ghost full" id="guestBtn" type="button">Guest ki tarah try karo</button>
-      <p class="note">Demo login: data sirf aapke browser mein save hota hai. Asli password use mat karo.</p>
+      <p class="note">Data aapke browser (localStorage) mein safely save hota hai.</p>
     </div>
   </section>
 
@@ -55,22 +66,31 @@
         <a href="#/dashboard" class="brand">🚀 Startup Bana</a>
       </div>
       <div class="right">
-        <button id="bellBtn" class="icon-btn bell" aria-label="Tip">🔔<span class="dot"></span></button>
+        <button id="themeBtn" class="icon-btn" aria-label="Theme badlo" title="Dark/Light Mode">🌓</button>
+        <button id="bellBtn" class="icon-btn bell" aria-label="Founder Tip" title="Daily Tip">🔔<span class="dot"></span></button>
         <a href="#/profile" class="profile">
           <div class="avatar" id="avatar">F</div>
-          <div class="pinfo"><strong id="pName">Founder</strong><small>Free Plan</small></div>
+          <div class="pinfo">
+            <strong id="pName">Founder</strong>
+            <small id="pStage">Idea Stage</small>
+          </div>
         </a>
-        <a href="#/profile" class="icon-btn" aria-label="Profile">⋮</a>
+        <button id="quickLogout" class="icon-btn" aria-label="Logout" title="Logout">🚪</button>
       </div>
     </header>
 
     <div id="overlay" class="overlay"></div>
     <nav id="drawer" class="drawer">
+      <div class="drawer-head">
+        <strong>🚀 Startup Bana</strong>
+        <small>Founder Toolkit v3.0</small>
+      </div>
       <a href="#/dashboard" data-route="dashboard">🏠 Dashboard</a>
       <a href="#/ideas" data-route="ideas">💡 Startup Ideas</a>
-      <a href="#/roadmap" data-route="roadmap">🗺️ Roadmap</a>
+      <a href="#/roadmap" data-route="roadmap">🗺️ Startup Roadmap</a>
       <a href="#/budget" data-route="budget">🧮 Budget Calculator</a>
       <a href="#/plan" data-route="plan">📝 Business Plan</a>
+      <a href="#/pitch" data-route="pitch">🎤 Pitch Deck Builder</a>
       <a href="#/funding" data-route="funding">💰 Funding Zone</a>
       <a href="#/schemes" data-route="schemes">🏛️ Govt Schemes</a>
       <a href="#/profile" data-route="profile">👤 Profile & Settings</a>
@@ -79,6 +99,7 @@
     <main id="view"></main>
   </div>
 
+  <!-- MODAL -->
   <div id="modal" class="modal hidden">
     <div class="modal-card">
       <button id="modalClose" class="icon-btn close" aria-label="Band karo">✕</button>
@@ -86,6 +107,7 @@
     </div>
   </div>
 
+  <!-- TOAST -->
   <div id="toast" class="toast"></div>
   <script src="script.js"></script>
 </body>
