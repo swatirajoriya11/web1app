@@ -59,23 +59,30 @@ const ROADMAP = [
 /* ---------- STORAGE ---------- */
 const store = {
   get(key, fallback) {
-    try { const v = localStorage.getItem("sb_" + key); return v ? JSON.parse(v) : fallback; }
-    catch { return fallback; }
+    try {
+      const v = localStorage.getItem("sb_" + key);
+      return v !== null ? JSON.parse(v) : fallback;
+    } catch {
+      return fallback;
+    }
   },
   set(key, val) {
-    try { localStorage.setItem("sb_" + key, JSON.stringify(val)); } catch {}
+    try {
+      localStorage.setItem("sb_" + key, JSON.stringify(val));
+    } catch {}
   }
 };
 
+const rawUser = store.get("user", null);
 const state = {
-  user: store.get("user", null),
-  usersDB: store.get("usersDB", []),
-  customIdeas: store.get("customIdeas", []),
-  saved: store.get("saved", []),
-  roadmap: store.get("roadmap", []),
-  elig: store.get("elig", {}),
-  goals: store.get("goals", { cost: "₹1.2L", revenue: "₹50K" }),
-  pitch: store.get("pitch", { startupName: "", tagline: "", problem: "", solution: "", notes: "" }),
+  user: rawUser && typeof rawUser === "object" ? rawUser : null,
+  usersDB: Array.isArray(store.get("usersDB", [])) ? store.get("usersDB", []) : [],
+  customIdeas: Array.isArray(store.get("customIdeas", [])) ? store.get("customIdeas", []) : [],
+  saved: Array.isArray(store.get("saved", [])) ? store.get("saved", []) : [],
+  roadmap: Array.isArray(store.get("roadmap", [])) ? store.get("roadmap", []) : [],
+  elig: store.get("elig", {}) || {},
+  goals: store.get("goals", { cost: "₹1.2L", revenue: "₹50K" }) || { cost: "₹1.2L", revenue: "₹50K" },
+  pitch: store.get("pitch", { startupName: "", tagline: "", problem: "", solution: "", notes: "" }) || { startupName: "", tagline: "", problem: "", solution: "", notes: "" },
   category: "All",
   query: "",
   authMode: "login"
@@ -83,7 +90,6 @@ const state = {
 
 /* ---------- HELPERS ---------- */
 const $ = (s, el = document) => el.querySelector(s);
-const view = $("#view");
 const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function allIdeas() {
@@ -92,6 +98,7 @@ function allIdeas() {
 
 function toast(msg) {
   const t = $("#toast");
+  if (!t) return;
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toast.timer);
@@ -101,58 +108,62 @@ function toast(msg) {
 function readiness() {
   const total = FUNDING.reduce((n, s) => n + s.elig.length, 0);
   const done = Object.values(state.elig).filter(Boolean).length;
-  return Math.round((done / total) * 100);
+  return total ? Math.round((done / total) * 100) : 0;
 }
 
 function updateHeaderUI() {
   if (!state.user) return;
   const name = state.user.name || "Founder";
-  $("#headerName").textContent = name;
-  $("#headerPlan").textContent = state.user.isGuest ? "Guest Mode" : (state.user.startup || "Founder Plan");
-  $("#headerAvatar").textContent = name.charAt(0).toUpperCase();
+  if ($("#headerName")) $("#headerName").textContent = name;
+  if ($("#headerPlan")) $("#headerPlan").textContent = state.user.isGuest ? "Guest Mode" : (state.user.startup || "Founder Plan");
+  if ($("#headerAvatar")) $("#headerAvatar").textContent = name.charAt(0).toUpperCase();
 }
 
 /* ---------- AUTHENTICATION LOGIC ---------- */
 function checkAuth() {
+  const authScreen = $("#authScreen");
+  const appShell = $("#appShell");
+  if (!authScreen || !appShell) return;
+
   if (state.user) {
-    $("#authScreen").classList.add("hidden");
-    $("#appShell").classList.remove("hidden");
+    authScreen.classList.add("hidden");
+    appShell.classList.remove("hidden");
     updateHeaderUI();
     route();
   } else {
-    $("#appShell").classList.add("hidden");
-    $("#authScreen").classList.remove("hidden");
+    appShell.classList.add("hidden");
+    authScreen.classList.remove("hidden");
   }
 }
 
 function setAuthMode(mode) {
   state.authMode = mode;
-  $("#tabLogin").classList.toggle("active", mode === "login");
-  $("#tabSignup").classList.toggle("active", mode === "signup");
-  $("#nameGroup").classList.toggle("hidden", mode === "login");
-  $("#authSubmit").textContent = mode === "login" ? "Login Karo" : "Account Banao";
+  $("#tabLogin")?.classList.toggle("active", mode === "login");
+  $("#tabSignup")?.classList.toggle("active", mode === "signup");
+  $("#nameGroup")?.classList.toggle("hidden", mode === "login");
+  if ($("#authSubmit")) $("#authSubmit").textContent = mode === "login" ? "Login Karo" : "Account Banao";
 }
 
-$("#tabLogin").addEventListener("click", () => setAuthMode("login"));
-$("#tabSignup").addEventListener("click", () => setAuthMode("signup"));
+$("#tabLogin")?.addEventListener("click", () => setAuthMode("login"));
+$("#tabSignup")?.addEventListener("click", () => setAuthMode("signup"));
 
-$("#togglePass").addEventListener("click", () => {
+$("#togglePass")?.addEventListener("click", () => {
   const inp = $("#authPass");
-  inp.type = inp.type === "password" ? "text" : "password";
+  if (inp) inp.type = inp.type === "password" ? "text" : "password";
 });
 
-$("#fillDemo").addEventListener("click", () => {
+$("#fillDemo")?.addEventListener("click", () => {
   setAuthMode("login");
-  $("#authEmail").value = "founder@example.com";
-  $("#authPass").value = "123456";
+  if ($("#authEmail")) $("#authEmail").value = "founder@example.com";
+  if ($("#authPass")) $("#authPass").value = "123456";
   toast("Demo details fill ho gayi!");
 });
 
-$("#forgotPass").addEventListener("click", () => {
+$("#forgotPass")?.addEventListener("click", () => {
   toast("Demo mode: 'Demo Account Fill Karo' par click karein ya naya Sign Up karein.");
 });
 
-$("#guestBtn").addEventListener("click", () => {
+$("#guestBtn")?.addEventListener("click", () => {
   state.user = {
     name: "Guest Founder",
     email: "guest@startupbana.in",
@@ -167,11 +178,11 @@ $("#guestBtn").addEventListener("click", () => {
   checkAuth();
 });
 
-$("#authForm").addEventListener("submit", (e) => {
+$("#authForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
-  const email = $("#authEmail").value.trim().toLowerCase();
-  const pass = $("#authPass").value.trim();
-  const nameInput = $("#authName").value.trim();
+  const email = ($("#authEmail")?.value || "").trim().toLowerCase();
+  const pass = ($("#authPass")?.value || "").trim();
+  const nameInput = ($("#authName")?.value || "").trim();
 
   if (state.authMode === "signup") {
     if (!nameInput) { toast("Apna naam zaroor likhein"); return; }
@@ -195,7 +206,6 @@ $("#authForm").addEventListener("submit", (e) => {
     toast("Account ban gaya! Welcome, " + nameInput + " 🎉");
     checkAuth();
   } else {
-    // Allow demo account or registered users
     if (email === "founder@example.com" && pass === "123456") {
       state.user = {
         name: "Aarav Sharma",
@@ -226,18 +236,20 @@ $("#authForm").addEventListener("submit", (e) => {
 
 function logout() {
   state.user = null;
-  localStorage.removeItem("sb_user");
+  try { localStorage.removeItem("sb_user"); } catch {}
   closeDrawer();
-  $("#moreMenu").classList.add("hidden");
+  $("#moreMenu")?.classList.add("hidden");
   toast("Logout ho gaya");
   checkAuth();
 }
 
-$("#logoutBtn").addEventListener("click", logout);
-$("#drawerLogout").addEventListener("click", logout);
+$("#logoutBtn")?.addEventListener("click", logout);
+$("#drawerLogout")?.addEventListener("click", logout);
 
 /* ---------- VIEWS ---------- */
 function dashboard() {
+  const view = $("#view");
+  if (!view) return;
   const firstName = (state.user?.name || "Founder").split(" ")[0];
   const savedList = allIdeas().filter((i) => state.saved.includes(i.id));
   const roadPct = Math.round((state.roadmap.length / ROADMAP.length) * 100);
@@ -328,6 +340,8 @@ function ideaCard(i) {
 }
 
 function ideas() {
+  const view = $("#view");
+  if (!view) return;
   view.innerHTML = `
     <div class="page-header">
       <div>
@@ -345,14 +359,18 @@ function ideas() {
 }
 
 function renderGrid() {
+  const grid = $("#grid");
+  if (!grid) return;
   const q = state.query.trim().toLowerCase();
   const list = allIdeas().filter((i) =>
     (state.category === "All" || i.cat === state.category) &&
     (!q || (i.title + i.desc + i.cat).toLowerCase().includes(q)));
-  $("#grid").innerHTML = list.length ? list.map(ideaCard).join("") : `<p class="empty">Koi idea nahi mila. Doosra keyword try karo.</p>`;
+  grid.innerHTML = list.length ? list.map(ideaCard).join("") : `<p class="empty">Koi idea nahi mila. Doosra keyword try karo.</p>`;
 }
 
 function funding() {
+  const view = $("#view");
+  if (!view) return;
   view.innerHTML = `
     <div class="page-header">
       <div>
@@ -379,6 +397,8 @@ function funding() {
 }
 
 function roadmap() {
+  const view = $("#view");
+  if (!view) return;
   view.innerHTML = `
     <div class="page-header">
       <div>
@@ -396,6 +416,8 @@ function roadmap() {
 }
 
 function pitch() {
+  const view = $("#view");
+  if (!view) return;
   const p = state.pitch;
   view.innerHTML = `
     <div class="page-header">
@@ -433,6 +455,8 @@ function pitch() {
 }
 
 function profile() {
+  const view = $("#view");
+  if (!view) return;
   const u = state.user || {};
   const initial = (u.name || "F").charAt(0).toUpperCase();
   view.innerHTML = `
@@ -493,41 +517,47 @@ function profile() {
 const routes = { dashboard, ideas, funding, roadmap, pitch, profile };
 function route() {
   if (!state.user) return;
-  const name = (location.hash.replace("#/", "") || "dashboard");
-  (routes[name] || dashboard)();
-  document.querySelectorAll(".drawer a").forEach((a) => a.classList.toggle("active", a.dataset.route === name));
-  closeDrawer();
-  window.scrollTo(0, 0);
+  try {
+    const name = (location.hash.replace("#/", "") || "dashboard");
+    (routes[name] || dashboard)();
+    document.querySelectorAll(".drawer a").forEach((a) => a.classList.toggle("active", a.dataset.route === name));
+    closeDrawer();
+    window.scrollTo(0, 0);
+  } catch (err) {
+    console.error("Route error:", err);
+    dashboard();
+  }
 }
 window.addEventListener("hashchange", route);
 
 /* ---------- DRAWER, DROPDOWNS & MODALS ---------- */
 function closeDrawer() {
-  $("#drawer").classList.remove("open");
-  $("#overlay").classList.remove("show");
+  $("#drawer")?.classList.remove("open");
+  $("#overlay")?.classList.remove("show");
 }
-$("#menuBtn").addEventListener("click", () => {
-  $("#drawer").classList.toggle("open");
-  $("#overlay").classList.toggle("show");
+$("#menuBtn")?.addEventListener("click", () => {
+  $("#drawer")?.classList.toggle("open");
+  $("#overlay")?.classList.toggle("show");
 });
-$("#overlay").addEventListener("click", closeDrawer);
+$("#overlay")?.addEventListener("click", closeDrawer);
 
-$("#notifBtn").addEventListener("click", (e) => {
+$("#notifBtn")?.addEventListener("click", (e) => {
   e.stopPropagation();
-  $("#notifMenu").classList.toggle("hidden");
-  $("#moreMenu").classList.add("hidden");
+  $("#notifMenu")?.classList.toggle("hidden");
+  $("#moreMenu")?.classList.add("hidden");
 });
-$("#moreBtn").addEventListener("click", (e) => {
+$("#moreBtn")?.addEventListener("click", (e) => {
   e.stopPropagation();
-  $("#moreMenu").classList.toggle("hidden");
-  $("#notifMenu").classList.add("hidden");
+  $("#moreMenu")?.classList.toggle("hidden");
+  $("#notifMenu")?.classList.add("hidden");
 });
 document.addEventListener("click", () => {
-  $("#notifMenu").classList.add("hidden");
-  $("#moreMenu").classList.add("hidden");
+  $("#notifMenu")?.classList.add("hidden");
+  $("#moreMenu")?.classList.add("hidden");
 });
 
 function openIdeaModal(i) {
+  if (!$("#modalBody") || !$("#modal")) return;
   $("#modalBody").innerHTML = `
     <div style="font-size:2.4rem">${i.emoji}</div>
     <h3>${esc(i.title)}</h3>
@@ -540,6 +570,7 @@ function openIdeaModal(i) {
 }
 
 function openAddIdeaModal() {
+  if (!$("#modalBody") || !$("#modal")) return;
   $("#modalBody").innerHTML = `
     <h3>💡 Naya Startup Idea Add Karo</h3>
     <form id="newIdeaForm" style="margin-top:12px;">
@@ -581,11 +612,13 @@ function openAddIdeaModal() {
   $("#modal").classList.remove("hidden");
 }
 
-$("#modalClose").addEventListener("click", () => $("#modal").classList.add("hidden"));
-$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").classList.add("hidden"); });
+$("#modalClose")?.addEventListener("click", () => $("#modal")?.classList.add("hidden"));
+$("#modal")?.addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal")?.classList.add("hidden"); });
 
 /* ---------- DELEGATED EVENTS ---------- */
-view.addEventListener("click", (e) => {
+const viewEl = $("#view");
+
+viewEl?.addEventListener("click", (e) => {
   const cat = e.target.closest("[data-cat]");
   if (cat) { state.category = cat.dataset.cat; ideas(); return; }
 
@@ -626,17 +659,17 @@ view.addEventListener("click", (e) => {
   }
 });
 
-view.addEventListener("input", (e) => {
+viewEl?.addEventListener("input", (e) => {
   if (e.target.id === "q") { state.query = e.target.value; renderGrid(); }
 });
 
-view.addEventListener("change", (e) => {
+viewEl?.addEventListener("change", (e) => {
   const el = e.target;
   if (el.dataset.elig) {
     state.elig[el.dataset.elig] = el.checked;
     store.set("elig", state.elig);
-    $("#rPct").textContent = readiness() + "%";
-    $("#rBar").style.width = readiness() + "%";
+    if ($("#rPct")) $("#rPct").textContent = readiness() + "%";
+    if ($("#rBar")) $("#rBar").style.width = readiness() + "%";
   }
   if (el.dataset.step !== undefined) {
     const i = +el.dataset.step;
@@ -646,12 +679,62 @@ view.addEventListener("change", (e) => {
   }
 });
 
-view.addEventListener("submit", (e) => {
+viewEl?.addEventListener("submit", (e) => {
   if (e.target.id === "profileForm") {
     e.preventDefault();
     state.user = {
       ...state.user,
-      name: $("#profName").value.trim(),
-      role: $("#profRole").value.trim(),
-      startup: $("#profStartup").value.trim(),
-      city: $("#profCity").value.trim
+      name: ($("#profName")?.value || "").trim(),
+      role: ($("#profRole")?.value || "").trim(),
+      startup: ($("#profStartup")?.value || "").trim(),
+      city: ($("#profCity")?.value || "").trim(),
+      skills: ($("#profSkills")?.value || "").trim(),
+      bio: ($("#profBio")?.value || "").trim()
+    };
+    store.set("user", state.user);
+    updateHeaderUI();
+    profile();
+    toast("Founder Profile save ho gaya! ✅");
+  }
+
+  if (e.target.id === "pitchForm") {
+    e.preventDefault();
+    state.pitch = {
+      startupName: ($("#pName")?.value || "").trim(),
+      tagline: ($("#pTag")?.value || "").trim(),
+      problem: ($("#pProb")?.value || "").trim(),
+      solution: ($("#pSol")?.value || "").trim(),
+      notes: ($("#pNotes")?.value || "").trim()
+    };
+    store.set("pitch", state.pitch);
+    toast("Pitch notes save ho gaye! 📝");
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "newIdeaForm") {
+    e.preventDefault();
+    const newIdea = {
+      id: Date.now(),
+      emoji: "✨",
+      title: ($("#niTitle")?.value || "").trim(),
+      cat: $("#niCat")?.value || "EdTech",
+      diff: $("#niDiff")?.value || "Medium",
+      desc: ($("#niDesc")?.value || "").trim(),
+      audience: ($("#niAud")?.value || "").trim() || "General Users",
+      model: ($("#niModel")?.value || "").trim() || "Freemium / Paid",
+      steps: ["Market research aur validation karein", "Chhota MVP banayein", "Pehle 20 users se feedback lein"],
+      custom: true
+    };
+    state.customIdeas.unshift(newIdea);
+    state.saved.push(newIdea.id);
+    store.set("customIdeas", state.customIdeas);
+    store.set("saved", state.saved);
+    $("#modal")?.classList.add("hidden");
+    renderGrid();
+    toast("Naya idea add aur save ho gaya! 🎉");
+  }
+});
+
+// Start App safely
+checkAuth();
