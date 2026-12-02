@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Startup Bana</title>
+  <meta name="description" content="Startup ideas, funding journey aur roadmap — apna startup shuru karo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+      <a href="#/dashboard" class="brand">🚀 Startup Bana</a>
+    </div>
+    <div class="right">
+      <button class="icon-btn bell" aria-label="Notifications">🔔<span class="dot"></span></button>
+      <div class="profile">
+        <div class="avatar">F</div>
+        <div class="pinfo"><strong>Founder</strong><small>Free Plan</small></div>
+      </div>
+      <button class="icon-btn" aria-label="More">⋮</button>
+    </div>
+  </header>
+
+  <div id="overlay" class="overlay"></div>
+  <nav id="drawer" class="drawer">
+    <a href="#/dashboard" data-route="dashboard">🏠 Dashboard</a>
+    <a href="#/ideas" data-route="ideas">💡 Startup Ideas</a>
+    <a href="#/roadmap" data-route="roadmap">🗺️ Roadmap</a>
+    <a href="#/funding" data-route="funding">💰 Funding Zone</a>
+  </nav>
+
+  <main id="view"></main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modalClose" class="icon-btn close" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
