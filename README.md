@@ -1,35 +1,26 @@
-# 🚀 Startup Bana (v3.0)
+# 🚀 Startup Bana
 
-**Startup Bana** ek modern, interactive aur Hindi-English (Hinglish) founder toolkit web application hai jo naye entrepreneurs ko idea discovery se lekar pitch deck aur funding readiness tak step-by-step guide karta hai.
-
-🔗 **Live Demo:** [https://github.io](https://github.io)
-
----
+Startup ideas, funding journey, pitch notes, founder profile aur step-by-step roadmap ke saath apna startup shuru karne ka ek simple single-page web app.
 
 ## ✨ Features
+- **Sign In / Sign Up & Guest Mode** — Login, Sign Up, Demo Account fill, ya Guest mode ke saath turant shuru karein; session aur data `localStorage` mein save hota hai.
+- **Dashboard** — Saved ideas count, funding readiness %, quick checklist, aur editable Estimated Startup Cost & Monthly Revenue Goal.
+- **Startup Ideas** — Search bar, category filters (`All`, `EdTech`, `Fashion`, `Marketing`, `Community`, `Cleantech`, `FoodTech`), **Apna Idea Add Karo** modal, Save Idea, aur Details modal.
+- **Funding Zone** — Bootstrapping se Venture Capital tak ki journey aur eligibility checklist se live Funding Readiness %.
+- **Roadmap** — Step-by-step startup launch checklist with completion tracking.
+- **Pitch & Notes** — Startup name, one-line tagline, problem, solution aur extra notes save karne ka page.
+- **Founder Profile** — Apna naam, role, startup name, city, skills aur bio edit karein (header avatar aur naam automatically update hote hain).
 
-- **🔐 Authentication (Login / Sign Up / Guest Mode)**
-  - Multiple founder accounts support (`localStorage` based)
-  - Startup stage selection (*Idea Stage*, *MVP / Prototype*, *Early Revenue*)
-  - One-click Demo Account fill aur Guest Mode access
-- **🏠 Interactive Dashboard**
-  - Saved ideas count, live Funding Readiness %, Estimated Startup Cost aur Monthly Revenue Goal
-  - Dashboard se hi financial goals edit karne ka option aur Quick Founder Tools shortcuts
-- **💡 24+ Startup Ideas & Custom Idea Builder**
-  - Categories: *EdTech, FinTech, AI & SaaS, FoodTech, HealthTech, AgriTech, Fashion, Marketing, Cleantech, Travel, PetCare, EV Mobility, Services, Community*
-  - Real-time search bar, Difficulty filter (*Easy, Medium, Hard*), aur Saved-only filter
-  - **"+ Apna Idea Add Karo"**: Users apne khud ke startup ideas add aur save kar sakte hain
-  - **"Details Dekho" Modal**: Step-by-step execution plan aur direct Business Plan mein import karne ka button
-- **🗺️ Startup Roadmap**
-  - Phase-wise launch checklist aur custom milestones add/delete karne ki suvidha
-- **🧮 Startup Budget & Runway Calculator**
-  - One-time setup cost, monthly burn rate, 6-month total budget aur runway calculation
-- **📝 One-Page Business Plan & 🎤 60-Second Pitch Deck Builder**
-  - Structured business model template aur one-click copyable investor elevator pitch generator
-- **💰 Funding Zone & 🏛️ Govt Schemes**
-  - Bootstrapping se Venture Capital tak ki journey aur interactive eligibility checklist
-  - SISFS, MUDRA, CGTMSE aur Stand-Up India schemes ke official links
-- **🌓 Dark & Light Mode**: Poori app mein smooth theme switcher
+> ⚠️ **Note:** Funding Zone sirf educational guidance deta hai. Funding guaranteed nahi hai.
 
----
+## 📁 Project Structure
+- `index.html` — Auth screen, app layout, navigation drawer, modals aur views ka structure
+- `style.css` — Responsive styling, cards, timelines aur theme variables
+- `script.js` — Hash routing, auth logic, state management aur `localStorage` persistence
+- `README.md` — Project documentation
 
+## 💻 Run Locally
+Koi build step ya backend setup zaroori nahi hai. `index.html` ko directly browser mein kholein, ya local server chalayein:
+
+```bash
+python3 -m http.server 8000
